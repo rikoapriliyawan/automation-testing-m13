@@ -1,0 +1,12 @@
+# Rahasia & konfigurasi lokal
+.env
+# Virtual environment
+venv/
+.venv/
+# Cache & artefak
+__pycache__/
+*.pyc
+.pytest_cache/
+reports/
+*.png
+!docs/*.png

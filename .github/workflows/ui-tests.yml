@@ -1,0 +1,47 @@
+name: UI Automation Tests (Staging)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  ui-test:
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: ${{ secrets.BASE_URL }}
+      TEST_USER: ${{ secrets.TEST_USER }}
+      TEST_PASS: ${{ secrets.TEST_PASS }}
+      BROWSER: chrome
+      HEADLESS: "true"
+
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependensi
+        run: pip install -r requirements.txt
+
+      - name: Jalankan aplikasi staging (contoh lokal)
+        run: |
+          cd app_uji
+          nohup python -m http.server 8000 > /dev/null 2>&1 &
+
+      - name: Health check
+        run: python -m utils.health_check
+
+      - name: Jalankan pytest (headless)
+        run: pytest --junitxml=reports/hasil.xml
+
+      - name: Upload laporan
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: laporan-test
+          path: reports/

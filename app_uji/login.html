@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><title>Login</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef2f7;display:flex;justify-content:center;padding-top:80px}
+.box{background:#fff;padding:30px;border-radius:8px;box-shadow:0 2px 8px #0003;width:300px}
+input,button{width:100%;padding:8px;margin:6px 0;box-sizing:border-box}
+button{background:#2E5C8A;color:#fff;border:0;cursor:pointer}
+#error{color:#c00;font-size:13px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>Login</h2>
+  <input type="text" id="username" name="username" placeholder="Username">
+  <input type="password" id="password" name="password" placeholder="Password">
+  <button type="submit" id="login-btn">Login</button>
+  <div id="error"></div>
+</div>
+<script>
+document.getElementById('login-btn').addEventListener('click', function () {
+  var u = document.getElementById('username').value;
+  var p = document.getElementById('password').value;
+  if (u === 'admin' && p === 'admin123') {
+    window.location.href = 'dashboard.html';
+  } else {
+    document.getElementById('error').textContent = 'Username atau password salah';
+  }
+});
+</script>
+</body>
+</html>
